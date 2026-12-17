@@ -1,0 +1,6 @@
+# run after demo.txt: proves persistence across a restart
+history
+alias
+ll
+output 1
+fsstat

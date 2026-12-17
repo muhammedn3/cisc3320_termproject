@@ -1,0 +1,38 @@
+# 1. job control
+sleep 20 &
+jobs
+memstat
+kill %1
+# 2. scheduling: same three jobs under each policy
+policy fcfs
+submit python3 work.py 0.9
+submit python3 work.py 0.3
+submit python3 work.py 0.6
+memstat
+schedule
+policy rr
+quantum 0.2
+submit python3 work.py 0.9
+submit python3 work.py 0.3
+submit python3 work.py 0.6
+schedule
+policy priority
+submit -p 3 python3 work.py 0.9
+submit -p 1 python3 work.py 0.3
+submit -p 2 python3 work.py 0.6
+schedule
+# 3. concurrency: three workers
+policy fcfs
+submit sleep 1
+submit sleep 1
+submit sleep 1
+schedule 3
+# 4. memory allocator
+heap
+output 1
+alloc best
+# 5. file system
+alias ll="fsls /logs"
+ll
+joblog
+fsstat
