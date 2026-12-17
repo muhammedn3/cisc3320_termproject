@@ -2,3 +2,4 @@ __pycache__/
 *.disk
 *.disk.lock
 *.disk.tmp
+.DS_Store
